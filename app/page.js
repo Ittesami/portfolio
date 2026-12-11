@@ -3,6 +3,7 @@ import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 import Icon from "@/components/Icon";
 import LoadingLink from "@/components/LoadingLink";
+import { ShotPeek } from "@/components/ProjectShots";
 import { getProfile } from "@/lib/profile";
 import { getPhotos } from "@/lib/photos";
 import SiteHeader from "@/components/SiteHeader";
@@ -173,6 +174,7 @@ export default async function Home() {
               <span className="kind">{proj.kind}</span>
               <h3>{proj.name}</h3>
               <p className="muted">{proj.short ?? proj.summary}</p>
+              <ShotPeek shots={proj.shots} />
               <div className="chips small">
                 {proj.stack.slice(0, i < 2 ? 4 : 3).map((s) => (
                   <span key={s}>{s}</span>

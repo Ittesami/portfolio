@@ -464,6 +464,36 @@ code{font-family:var(--mono);font-size:.9em;background:var(--chip);border-radius
   .detail-text{font-size:16px}
 }
 
+/* ---------- Project screenshots ---------- */
+.shot-frame{display:block;position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.shot-frame img{display:block;width:100%;height:auto;transition:transform .3s cubic-bezier(0.23,1,0.32,1)}
+.shot-frame.desktop{border-radius:14px}
+.shot-frame.phone{border-radius:26px;border-width:5px;border-color:var(--ink)}
+.shot-bar{display:flex;gap:5px;align-items:center;height:22px;padding:0 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.shot-bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.shots-tile{gap:16px}
+.shots-desktop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.shots-phone{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,200px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;overscroll-behavior-x:contain}
+.shots-phone .shot{scroll-snap-align:start}
+.shot{margin:0;display:grid;gap:8px;align-content:start}
+.shot a{display:block;border-radius:14px;color:inherit}
+.shots-phone .shot a{border-radius:26px}
+.shot figcaption{font-size:14px;color:var(--muted);line-height:1.4}
+.shot-peek{display:flex;gap:10px;margin:4px 0 2px;pointer-events:none}
+.shot-peek.phones{height:190px;overflow:hidden;align-items:flex-start}
+.shot-peek.phones .shot-frame{flex:0 0 auto;width:118px;border-width:4px;border-radius:20px}
+.shot-peek.browser .shot-frame{width:100%;max-height:230px}
+@media (hover:hover) and (pointer:fine){
+  .shot a:hover img{transform:scale(1.025)}
+  .link-tile:hover .shot-peek img{transform:scale(1.02)}
+}
+@media (max-width:620px){
+  .shots-desktop{grid-template-columns:1fr}
+  .shot-peek.phones{height:160px}
+  .shot-peek.phones .shot-frame{width:96px}
+}
+@media (prefers-reduced-motion: reduce){.shot-frame img{transition:none}}
+
 /* ---------- Travel ---------- */
 .map-tile{padding:18px;gap:14px}
 .world-map{width:100%;height:auto;display:block;border-radius:14px;background:color-mix(in srgb,var(--accent) 5%,var(--bg))}

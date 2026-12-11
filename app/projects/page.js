@@ -1,5 +1,6 @@
 import Icon from "@/components/Icon";
 import LoadingLink from "@/components/LoadingLink";
+import { ShotPeek } from "@/components/ProjectShots";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { getProfile } from "@/lib/profile";
@@ -50,6 +51,7 @@ export default async function ProjectsPage() {
                 <span key={s}>{s}</span>
               ))}
             </div>
+            <ShotPeek shots={proj.shots} />
             <LoadingLink className="btn small details-btn" href={`/projects/${proj.slug}`}>
               {proj.caseStudy ? "Read the case study" : "See details"} <Icon name="arrow" size={14} />
             </LoadingLink>

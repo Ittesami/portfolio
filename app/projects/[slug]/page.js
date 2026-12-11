@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
 import LoadingLink from "@/components/LoadingLink";
+import ProjectShots from "@/components/ProjectShots";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { getProfile } from "@/lib/profile";
@@ -56,6 +57,8 @@ export default async function ProjectPage({ params }) {
             </div>
           )}
         </header>
+
+        <ProjectShots shots={proj.shots} name={proj.name} />
 
         {cs ? (
           <>
