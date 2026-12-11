@@ -144,6 +144,10 @@ h1 .dot{color:var(--dot);display:inline;width:auto;height:auto;border-radius:0;b
 .modules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:15px}
 .modules li{position:relative;padding-left:16px}
 .modules li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.grades{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;font-size:15px}
+.grades li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.grade{font-family:var(--mono);font-size:14px;min-width:2.4em;text-align:center;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.grade.top{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding:32px}
@@ -399,7 +403,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--chip);border-radius
   .row{flex-wrap:wrap;gap:2px 12px}
   .photo-tile{min-height:220px}
   .project h3{font-size:20px}
-  .modules{grid-template-columns:1fr}
+  .modules,.grades{grid-template-columns:1fr}
   .form .row{grid-template-columns:1fr}
   .contact{padding:22px;gap:24px}
   .mail .btn{width:100%;justify-content:center}

@@ -62,6 +62,19 @@ export default async function ExperiencePage() {
                   </ul>
                 </>
               )}
+              {e.results?.map((r) => (
+                <div key={r.title} className="results">
+                  <p className="label modules-label">{r.title}</p>
+                  <ul className="grades">
+                    {r.grades.map((g) => (
+                      <li key={g.subject}>
+                        <span>{g.subject}</span>
+                        <strong className={`grade${g.grade === "A*" ? " top" : ""}`}>{g.grade}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </article>
           ))}
         </div>

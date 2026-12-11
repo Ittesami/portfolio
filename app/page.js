@@ -227,7 +227,7 @@ export default async function Home() {
               <p className="muted">{e.meta}</p>
               <p>{e.note}</p>
               <LoadingLink className="see-all" href="/experience#education">
-                Modules and details <Icon name="arrow" size={14} />
+                {e.results ? "Grades and details" : "Modules and details"} <Icon name="arrow" size={14} />
               </LoadingLink>
             </div>
           ))}
