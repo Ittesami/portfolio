@@ -10,9 +10,10 @@ img{max-width:100%}
   --ink-tile:#16181F; --ink-tile-text:#F2F3F7; --ink-tile-muted:#9BA0B2;
   --ph0:#D9DCE6; --ph1:#CFD4E2; --ph2:#E2DED6; --ph3:#D6DCD9;
   --radius:22px;
-  --display:var(--font-display), "Segoe UI", system-ui, sans-serif;
+  --brand:var(--font-brand), "Segoe UI", system-ui, sans-serif; /* logo and my name only */
+  --display:var(--font-body), "Segoe UI", system-ui, sans-serif;
   --body:var(--font-body), "Segoe UI", system-ui, sans-serif;
-  --mono:var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+  --mono:var(--font-body), "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -37,7 +38,7 @@ a{color:inherit}
 
 /* ---------- Nav ---------- */
 .nav{display:flex;align-items:center;gap:20px;padding-block:22px}
-.mark{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-right:auto}
+.mark{font-family:var(--brand);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-right:auto}
 .mark i{width:10px;height:10px;border-radius:50%;background:var(--dot);display:inline-block}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px}
 .nav ul a{text-decoration:none;color:var(--muted);font-size:15px}
@@ -65,7 +66,7 @@ a{color:inherit}
 .tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .tile p{margin:0}
 .tile > .icon{color:var(--accent);margin-bottom:4px}
-.c1{grid-column:span 1}.c2{grid-column:span 2}.c4{grid-column:1/-1}.r2{grid-row:span 2}
+.c1{grid-column:span 1}.c2{grid-column:span 2}.c4{grid-column:1/-1}.r2{grid-row:span 2}.r3{grid-row:span 3}
 .link-tile{text-decoration:none;transition:transform .2s,border-color .2s}
 .link-tile:hover{transform:translateY(-2px);border-color:var(--accent)}
 
@@ -80,7 +81,7 @@ a{color:inherit}
 .intro{justify-content:space-between;gap:28px;padding:28px}
 /* Photo on the left, name and role on the right; description runs full width below. */
 .intro-head{display:flex;align-items:center;gap:24px}
-.intro-head h1{margin:0}
+.intro-head h1{margin:0;font-family:var(--brand)}
 .intro-head .eyebrow{margin-top:12px}
 .avatar{position:relative;flex:none;width:150px;height:150px;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:40px}
 .avatar:has(img){background:var(--surface)}
@@ -380,6 +381,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--chip);border-radius
   .progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .c4{grid-column:1/-1}
+  .r3{grid-row:auto}
   .case dl.case-grid{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr}
   .photo-wall{grid-template-columns:repeat(2,minmax(0,1fr))}

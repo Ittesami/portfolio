@@ -202,7 +202,7 @@ export default async function Home() {
           <h2>Where I&apos;ve been</h2>
         </div>
         <div className="bento">
-          <div className="tile c2 r2">
+          <div className="tile c2 r3">
             <Icon name="briefcase" />
             <ul className="roles">
               {p.experience.map((role) => (

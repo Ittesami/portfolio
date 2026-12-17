@@ -1,9 +1,9 @@
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display" });
-const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// Bricolage is only for the logo and my name; everything else is Instrument Sans.
+const brand = Bricolage_Grotesque({ subsets: ["latin"], weight: ["800"], variable: "--font-brand" });
+const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" });
 
 export const metadata = {
   title: "Ittehad Rahman",
@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
   return (
     // suppressHydrationWarning: extensions like Grammarly add attributes to <html>/<body>
     // before React loads. This only silences attribute mismatches on these two tags.
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${brand.variable} ${body.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
       </body>
